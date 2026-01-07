@@ -1,0 +1,2201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RinErin Cookies</title>
+
+<style>
+/* ===============================
+   LOGIN LOADING
+================================ */
+.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255,255,255,.4);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ===============================
+   ROOT VARIABLES
+================================ */
+:root {
+  --brand: #8b5a2b;
+  --bg: #fff7ef;
+  --card: #ffffff;
+  --muted: #6b7280;
+
+  /* Warm bakery gradient */
+  --warm-gradient: radial-gradient(
+    circle at top,
+    #fff7ef 10%,
+    #ffcc99 40%,
+    #ffffff 85%
+  );
+}
+
+/* ===============================
+   GLOBAL RESET & BASE
+================================ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Segoe UI, Roboto;
+
+  background-image: url("desktop_background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;              /* ✅ */
+  flex-direction: column;  
+}
+
+main {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 16px;
+  flex: 1;  
+}
+
+
+/* ===============================
+   HEADER & NAVIGATION
+================================ */
+
+/* ===============================
+   HEADER & NAVIGATION (FIXED)
+================================ */
+header {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;  /* brand/title, then nav */
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  position: relative; /* safe default */
+}
+
+/* Brand/Title line */
+.logo,
+.welcome-center {
+  justify-self: center;
+  text-align: center;
+}
+
+/* Use the welcome banner as the visible center title */
+.welcome-center {
+  position: static;           /* ⬅ no absolute overlay */
+  transform: none;
+  font-weight: 800;
+  color: var(--brand);
+  font-size: 18px;
+  pointer-events: none;
+  margin: 0;                  /* keep tight */
+}
+
+/* Hide the bare logo text or keep it smaller (choose one) */
+.logo {
+  font-weight: 800;
+  color: var(--brand);
+  font-size: 18px;            /* you can set to 0 if you want to hide */
+}
+
+/* Navigation row */
+nav.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;    /* ⬅ center the buttons */
+}
+
+/* Remove absolute mask animation on desktop for readable text */
+.button-container-1 {
+  position: relative;
+  width: auto;
+  min-width: 110px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Simplified button styling */
+.button-container-1 button {
+  width: 100%;
+  height: 100%;
+  border: none;
+  cursor: pointer;
+  background: var(--brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  /* ❌ remove mask for desktop too */
+  -webkit-mask-image: none;
+  mask-image: none;
+
+  transition: transform .15s ease, filter .2s ease, background .2s ease;
+}
+
+.button-container-1 button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* Optional: keep the overlay text div but it’s not needed anymore */
+.button-container-1 .mas {
+  display: none; /* ⬅ turn off duplicate label rendering */
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  header {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .welcome-center {
+    font-size: 16px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  nav.nav-menu {
+    gap: 8px;
+  }
+
+  .button-container-1 {
+    min-width: 90px;
+    height: 36px;
+  }
+
+  .button-container-1 button {
+    font-size: 11px;
+  }
+}
+
+/* text overlay */
+.button-container-1 .mas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+/* animations */
+@keyframes ani {
+  from { mask-position: 0 0; }
+  to   { mask-position: 100% 0; }
+}
+
+@keyframes ani2 {
+  from { mask-position: 100% 0; }
+  to   { mask-position: 0 0; }
+}
+
+
+/********************************* Footer ******************************************/
+.full-footer {
+  width:100%;
+  background:#2d2220;
+}
+.full-footer h4 {
+  margin-top: 5px;
+  font-size:13px;
+  font-weight:bold;
+  text-transform:uppercase;
+  color:#e7e5de;
+  margin-bottom:5px;
+}
+.full-footer p {
+  font-weight:normal;
+  font-size:12px;
+  color:#e7e5de;
+  margin-top:8px;
+  line-height:24px;
+}
+
+.full-footer h6 {
+  margin-top:20px;
+  color: #b99b75;
+}
+
+/* footer logo sizing */
+.full-footer .addres img,
+.full-footer .addres img[src$="footer-logo.png"] {
+  width:120px;
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin-bottom:5px;
+}
+
+/* footer row layout - address and about side by side */
+.full-footer .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.full-footer .col-md-4.addres {
+  flex: 0 0 auto;
+  width: 30%;
+  min-width: 200px;
+}
+
+.full-footer .col-md-4.about {
+  flex: 0 0 auto;
+  width: 65%;
+  text-align: justify;
+  min-width: 100px;
+}
+
+@media (max-width: 768px) {
+  .full-footer .col-md-4.addres,
+  .full-footer .col-md-4.about {
+    width: 45%;
+  }
+  
+}
+
+@media (max-width: 480px) {
+  .full-footer .addres img,
+  .full-footer .addres img[src$="footer-logo.png"] {
+    width:80px;
+    margin-bottom:12px;
+  }
+  
+  .full-footer .col-md-4.addres,
+  .full-footer .col-md-4.about
+    {
+      width: 100%;
+    }
+}
+
+/* bottom copyright bar */
+.bottom-bar { background:#3e302c; color:#b99b75; text-align:center; padding:12px 0; }
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+  .footer-container { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+  .footer-hero { height: 120px; }
+}
+
+@media (max-width: 480px) {
+  .footer-container { grid-template-columns: 1fr; gap: 24px; }
+  .footer-section { padding: 32px 16px; }
+  .footer-hero { height: 96px; }
+}
+
+/* Ensure footer inner container doesn't inherit full-page min-height */
+.full-footer .container {
+  min-height: auto;
+  display: block;
+  padding-top: 36px;
+  padding-bottom: 18px;
+}
+
+.full-footer .container.info {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* ===============================
+   LAYOUT
+================================ */
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 20px;
+}
+
+.hide {
+  display: none;
+}
+
+/* ===============================
+   GRID & CARD (PRODUCTS)
+================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* CARD */
+.card {
+  background: var(--warm-gradient);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* IMAGE ITSELF */
+.card-img img {
+  width: 100%;               
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+.card .p {
+  padding: 16px;
+}
+
+.price {
+  font-weight: 800;
+  color: var(--brand);
+}
+
+/* ===============================
+   BUTTONS & FORMS
+================================ */
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-outline {
+  background: #fff;
+  border: 2px solid var(--brand);
+  color: var(--brand);
+}
+
+/* Floating Shop Button */
+.floating-btn {
+  animation: floatY 2.5s ease-in-out infinite;
+}
+
+/* Optional: pause animation on hover */
+.floating-btn:hover {
+  animation-play-state: paused;
+}
+
+/* Keyframes */
+@keyframes floatY {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px); /* move up */
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.center {
+  max-width: 380px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+/* FAB TOGGLE BUTTON (Admin Add Product) */
+.fab-container {
+  width: 90px;
+  height: 90px;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+
+/* Toggle button */
+.menu-tooltip .toggle {
+  width: 90px;              /* ⬅ BIGGER */
+  height: 90px;             /* ⬅ BIGGER */
+  background-color: #fff;
+  text-align: center;
+  line-height: 90px;        /* ⬅ MATCH HEIGHT */
+  border-radius: 50%;
+  font-size: 2.4em;         /* ⬅ BIGGER + */
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.4s ease;
+  box-shadow:
+    inset -2px -2px 4px rgba(0,0,0,.2),
+    inset 2px 2px 4px rgba(0,0,0,.4),
+    0 15px 40px rgba(0,0,0,.35);
+}
+
+.menu-tooltip .toggle::before {
+  content: "";
+  position: absolute;
+  inset: -25px;             /* ⬅ glow size */
+background: radial-gradient(
+  circle,
+  rgba(255, 204, 153, 0.65),
+  rgba(255, 204, 153, 0.35),
+  rgba(255, 204, 153, 0.15),
+  transparent 1000%
+);
+r-radius: 50%;
+  filter: blur(20px);
+  z-index: -1;
+}
+
+.menu-tooltip input {
+  display: none;
+}
+
+.menu-tooltip input:checked + .toggle {
+  transform: rotate(315deg);
+}
+
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.star-btn.active {
+  color: gold;
+}
+
+.row.space-between {
+  justify-content: space-between;
+}
+
+.star-btn {
+  transition: transform .15s ease, color .15s ease;
+}
+
+.star-btn:hover {
+  transform: scale(1.25) rotate(-8deg);
+  color: gold;
+}
+
+.star-btn.active {
+  animation: popStar .25s ease;
+}
+
+@keyframes popStar {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.admin-icon-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.admin-icon-btn img {
+  width: 28px;
+  height: 28px;
+}
+
+.admin-icon-btn img:hover {
+  transform: scale(1.15);
+}
+
+/* Add To Cart Fancy Button (Uiverse) */
+.cart-btn {
+--width: 100px;
+  --height: 35px;
+  --tooltip-height: 35px;
+  --tooltip-width: 90px;
+  --gap-between-tooltip-to-button: 18px;
+  --button-color: #8b5a2b;
+  --tooltip-color: #fff;
+  width: var(--width);
+  height: var(--height);
+  background: var(--button-color);
+  position: relative;
+  text-align: center;
+  border-radius: 0.5em;
+  font-family: "Arial";
+  transition: background 0.7s;
+}
+
+.cart-btn::before {
+  position: absolute;
+  content: attr(data-tooltip);
+  width: var(--tooltip-width);
+  height: var(--tooltip-height);
+  background-color: #555;
+  font-size: 0.9rem;
+  color: #fff;
+  border-radius: 0.25em;
+  line-height: var(--tooltip-height);
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) + 10px);
+  left: calc(50% - var(--tooltip-width) / 2);
+}
+
+.cart-btn::after {
+  position: absolute;
+  content: "";
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: #555;
+  left: calc(50% - 10px);
+  bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+}
+
+.cart-btn::before,
+.cart-btn::after {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s;
+}
+
+.cart-btn:hover::before,
+.cart-btn:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-btn:hover::before {
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button));
+}
+
+.cart-btn:hover::after {
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) - 20px);
+}
+
+.cart-btn-wrapper,
+.cart-text,
+.cart-icon {
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.cart-text {
+  transition: transform 0.4s;
+  top: 0;
+}
+
+.cart-icon {
+  transform: translateY(100%);
+  transition: transform 0.4s;
+}
+
+.cart-btn:hover .cart-text {
+  transform: translateY(-100%);
+}
+
+.cart-btn:hover .cart-icon {
+  transform: translateY(0);
+}
+
+
+/* ===============================
+   CART PAGE
+================================ */
+.cart-page {
+  width: 100%;
+}
+
+#cart {
+  width: 100%;
+}
+
+#cart h2,
+#cart .remove-all-btn,
+#cart .checkout-btn {
+  text-align: left;
+}
+
+.cart-list {
+  display: grid;
+  grid-template-columns: 1fr;   /* single column like list */
+  gap: 18px;
+  width: 100%;
+}
+
+
+.cart-item {
+  background: #f6dfbf;
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 24px 80px 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  width: 1000%;
+  max-width: 720px; 
+}
+
+.cart-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cart-info h4 {
+  margin: 0;
+}
+
+.cart-info span {
+  font-size: 14px;
+  color: #555;
+}
+
+.cart-qty input {
+  width: 60px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.cart-price {
+  font-weight: 800;
+}
+
+.cart-remove {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.remove-all-btn {
+  background: #b00020;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.checkout-btn {
+  margin-top: 20px;
+  background: #b46a2c;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+
+/* ===============================
+   HERO SECTION
+================================ */
+.hero-showcase {
+  padding: 70px 20px;
+  text-align: center;
+  background: var(--warm-gradient);
+}
+
+.hero-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  margin-top: 10px;
+  color: var(--brand);
+  letter-spacing: 1px;
+}
+
+.hero-desc {
+  margin-top: 24px;
+  font-style: italic;
+  color: #555;
+  max-width: 420px;
+}
+
+.hero-wrap {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-text {
+  text-align: center;          /* center text */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* move content up */
+  padding-top: 20px;           /* fine control */
+}
+
+
+.hero-logo {
+  width: 150px;
+  margin-bottom: 5px;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 24px;
+  box-shadow: 0 30px 50px rgba(0,0,0,.25);
+}
+
+/* Center logo on all screens */
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  margin-top: -40px;   /* 🔥 moves logo UP */
+}
+
+/* Keep logo size nice */
+.hero-logo {
+  width: 250px;
+  max-width: 100%;
+}
+
+
+/* ===============================
+   BEST SELLERS (HORIZONTAL SCROLL)
+================================ */
+.card-scroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 30px 10px 50px;
+  scroll-snap-type: x mandatory;
+}
+
+.card-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.show-card {
+  flex: 0 0 260px;
+  height: 170px;
+  border-radius: 22px;
+  overflow: hidden;
+  scroll-snap-align: center;
+  box-shadow: 0 25px 40px rgba(0,0,0,.25);
+  transform: scale(.9);
+  transition: transform .4s ease;
+  cursor: pointer;
+}
+
+.show-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.show-card:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  body {
+    background-image: url("mobile_background.jpg");
+    background-size: cover;
+    background-position: center top;  /* 🔥 better for portrait */
+    background-attachment: scroll;    /* mobile safe */
+  }
+}
+
+  /* ---------------------------
+     HEADER
+  --------------------------- */
+  header {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .welcome-center {
+    position: static;
+    transform: none;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .button-container-1 {
+    width: auto;
+    min-width: 90px;
+    height: 36px;
+  }
+
+  .button-container-1 button {
+    font-size: 10px;
+  }
+
+  /* Disable heavy mask animation on mobile (better UX) */
+  .button-container-1 button {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+@media (max-width: 768px) {
+  .hero-wrap {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero-image img {
+    margin: auto;
+  }
+}
+
+@media (max-width: 100px) {
+  .card img {
+    height: 140px;
+  }
+
+  .show-card {
+    flex: 0 0 220px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+  /* ---------------------------
+     FOOTER
+  --------------------------- */
+  .full-footer .row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .full-footer .col-md-4.addres,
+  .full-footer .col-md-4.about {
+    width: 100%;
+  }
+
+  .full-footer p {
+    font-size: 12px;
+  }
+
+  /* ---------------------------
+     FLOATING ADMIN BUTTON
+  --------------------------- */
+  .fab-container {
+    width: 70px;
+    height: 70px;
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .menu-tooltip .toggle {
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    font-size: 1.8em;
+  }
+}
+
+
+ /* ---------------------------
+     ADD TO CART BUTTON
+  --------------------------- */
+  .cart-btn {
+    --width: 90px;
+    --height: 34px;
+    font-size: 12px;
+  }
+
+  /* Disable tooltip on mobile */
+  .cart-btn::before,
+  .cart-btn::after {
+    display: none;
+  }
+
+  /* ---------------------------
+     BEST SELLERS SCROLL
+  --------------------------- */
+  .show-card {
+    flex: 0 0 220px;
+    height: 150px;
+  }
+
+  /* ---------------------------
+     CART PAGE
+  --------------------------- */
+  .cart-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: 160px;
+    border-radius: 12px;
+  }
+
+  .cart-info {
+    text-align: center;
+  }
+
+  .cart-price {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .cart-remove {
+    align-self: center;
+  }
+
+
+/* MODAL BACKDROP */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  pointer-events: auto;
+}
+
+/* MODAL BOX */
+.modal-box {
+  background: var(--warm-gradient);
+  width: 90%;
+  max-width: 420px;
+  border-radius: 20px;
+  padding: 28px 20px 20px;   /* 👈 extra top space */
+  position: relative;
+  animation: pop .25s ease;
+  pointer-events: auto;
+}
+
+@keyframes pop {
+  from { transform: scale(.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-box img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+
+.modal-close {
+  position: absolute;
+  top: -14px;              /* 👈 OUTSIDE modal box */
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: #f5f5f5;
+}
+
+
+.modal.hide {
+  display: none;
+}
+
+/* ICON ADD TO CART BUTTON */
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card icon size */
+.card .icon-btn img {
+  width: 42px;
+  height: 42px;
+}
+
+/* Modal icon stays bigger */
+.modal-box .icon-btn img {
+  width: 65px;
+  height: 65px;
+}
+
+/* Mobile tap size */
+@media (max-width: 768px) {
+  .icon-btn img {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+/* PRICE + CART ROW */
+.price-row {
+  display: flex;
+  align-items: center;        /* same vertical level */
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.card .p {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: visible;
+}
+
+.price-row {
+  margin-top: auto;               /* 🔥 push to bottom */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero .cta {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ADMIN FLOATING ADD BUTTON */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 32px;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+  z-index: 1000;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RinErin Cookies</div>
+  <div id="welcomeUser" class="welcome-center hide">
+  Welcome, <span id="welcomeName"></span>!
+</div>
+  <nav class="nav-menu">
+
+  <!-- USER -->
+  <div class="button-container-1 user-only">
+    <span class="mas">HOME</span>
+    <button onclick="show('homepage')">HOME</button>
+  </div>
+
+  <div class="button-container-1 user-only">
+    <span class="mas">PRODUCTS</span>
+    <button onclick="show('productsSection')">PRODUCTS</button>
+  </div>
+
+  <div class="button-container-1 user-only">
+    <span class="mas">
+      CART (<span id="cartCount">0</span>)
+    </span>
+    <button onclick="show('cart')">CART (<span id="cartCount">0</span>)</button>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="button-container-1 admin-only hide">
+    <span class="mas">HOME</span>
+    <button onclick="show('homepage')">HOME</button>
+  </div>
+
+  <div class="button-container-1 admin-only hide">
+    <span class="mas">PRODUCTS</span>
+    <button onclick="show('adminProducts')">PRODUCTS</button>
+  </div>
+
+  <div class="button-container-1 admin-only hide">
+    <span class="mas">ORDERS</span>
+    <button onclick="show('adminOrders')">ORDERS</button>
+  </div>
+
+  <!-- AUTH -->
+  <div class="button-container-1" id="loginLink">
+    <span class="mas">LOGIN</span>
+    <button onclick="show('login')">LOGIN</button>
+  </div>
+
+  <div class="button-container-1 hide" id="logoutLink">
+    <span class="mas">LOGOUT</span>
+    <button onclick="logout()">LOGOUT</button>
+  </div>
+
+</nav>
+
+</header>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div id="productModal" class="modal hide">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✖</button>
+
+    <img id="mImg">
+    <h2 id="mName"></h2>
+    <p id="mDesc"></p>
+
+    <div class="price-row">
+  <h3 id="mPrice"></h3>
+
+  <div class="cart-btn"
+    id="modalCartBtn"
+    data-tooltip="">
+
+    <div class="cart-btn-wrapper">
+      <div class="cart-text">Add To Cart</div>
+
+      <div class="cart-icon">
+        <svg xmlns="http://www.w3.org/2000/svg"
+          width="22" height="22" fill="currentColor"
+          viewBox="0 0 16 16">
+          <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5z"/>
+          <path d="M5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+<!-- EDIT PRODUCT MODAL -->
+<div id="editModal" class="modal hide">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeEditModal()">✖</button>
+
+    <h2>Edit Product</h2>
+
+    <input id="editName" placeholder="Product Name">
+    <input id="editPrice" type="number" placeholder="Price">
+    <input id="editImg" placeholder="Image URL" oninput="updatePreview()">
+
+    <img id="editPreview"
+     style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin:10px 0;display:none">
+
+    <input id="editDesc" placeholder="Description">
+
+    <button class="btn" onclick="saveEdit()">Save Changes</button>
+
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div id="addModal" class="modal hide">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAddModal()">✖</button>
+
+    <h2>Add Product</h2>
+
+    <input id="addName" placeholder="Product Name">
+    <input id="addPrice" type="number" placeholder="Price">
+    <input id="addImg" placeholder="Image URL" oninput="updateAddPreview()">
+
+    <img id="addPreview"
+      style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin:10px 0;display:none">
+
+    <input id="addDesc" placeholder="Description">
+
+    <button class="btn" onclick="saveAddProduct()">Add Product</button>
+  </div>
+</div>
+
+
+
+<main>
+
+<!-- LOGIN -->
+<section id="login" class="center hide">
+  <h2>Login</h2>
+  <input id="loginEmail" type="email" placeholder="Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button class="btn" id="loginBtn" onclick="doLogin()">
+  <span id="loginBtnText">Login</span>
+</button>
+  <p>Don’t have an account?
+    <a href="#" onclick="show('register')">Register</a>
+  </p>
+  <p id="loginMsg"></p>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="center hide">
+  <h2>Register</h2>
+  <input id="regUsername" placeholder="Username">
+  <input id="regEmail" type="email" placeholder="Email">
+  <input id="regPassword" type="password" placeholder="Password (min 6)">
+  <button class="btn" id="registerBtn" onclick="doRegister()">
+  <span id="registerBtnText">Register</span>
+</button>
+  <p>Already have an account?
+    <a href="#" onclick="show('login')">Login</a>
+  </p>
+  <p id="regMsg"></p>
+</section>
+
+
+<!-- HERO -->
+<section id="homepage">
+<section class="hero-showcase">
+
+  <div class="hero-wrap">
+
+    <!-- LEFT : Text + Logo -->
+    <div class="hero-text">
+      <div class="hero-logo-wrap">
+  <img src="logo.png" class="hero-logo" alt="RinErin Cookies Logo">
+</div>
+
+      <h1 class="hero-title">
+        Homemade Cookies & Treats — Freshly Baked
+      </h1>
+
+      <p class="hero-desc">
+        Order from our selection of signature cookie packs —
+        perfect for gifts, events, or a sweet treat at home.
+      </p>
+
+<div class="cta user-only">
+  <button class="btn floating-btn" onclick="goToProducts()">
+    Shop Now !
+  </button>
+</div>
+
+    </div>
+
+    <!-- RIGHT : Seller Image -->
+    <div class="hero-image">
+      <img src="mom.jpeg" alt="Seller">
+    </div>
+
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+  <section class="hero-showcase">
+    <h2 class="hero-title">Our Best Sellers</h2>
+
+    <div class="card-scroll" id="bestSellerList">
+      <div class="show-card" onclick="openFromBestSeller('Biskut Mazola')">
+        <img src="Biskut Mazola.jpg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Bright Eyed Susan')">
+        <img src="Bright Eyed Susan.jpg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Chocolate Chips Cookies')">
+        <img src="Chocolate Chips.jpg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Cornflakes Cookies')">
+        <img src="Cornflakes Cookies.jpg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('London Almond')">
+        <img src="London Almond.jpg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Peanut Butter Cookies')">
+        <img src="peanut butter.jpeg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Red Velvet Cookies')">
+        <img src="Red Velvet.jpg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Samperit')">
+        <img src="samperit.jpeg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Suji Badam')">
+        <img src="Suji Badam.jpg">
+      </div>
+      <div class="show-card" onclick="openFromBestSeller('Tart Nenas')">
+        <img src="Tart Nenas.jpg">
+      </div>
+
+    </div>
+  </section>
+
+</section>
+
+<!-- PRODUCTS (SEPARATE PAGE) -->
+<section id="productsSection" class="hide">
+  <h2>Our Cookies</h2>
+  <div class="grid" id="products"></div>
+</section>
+
+<!-- ADMIN PRODUCTS -->
+<section id="adminProducts" class="hide">
+  <h2>Manage Products</h2>
+  <div class="grid" id="adminProductGrid"></div>
+
+  <!-- Floating Add Product Button -->
+  <div class="menu-tooltip fab-container">
+  <input type="checkbox" id="toggle" />
+  <label for="toggle" class="toggle" onclick="openAddModal()">➕</label>
+</div>
+
+</section>
+
+
+<!-- CART -->
+<section id="cart" class="hide cart-page">
+  <h2>Your Cart</h2>
+
+  <button class="remove-all-btn" onclick="clearCart()">🗑 Remove All</button>
+
+  <div id="cartItems" class="cart-list"></div>
+
+  <button class="checkout-btn" onclick="show('checkout')">
+    Proceed to Checkout
+  </button>
+</section>
+
+
+<!-- CHECKOUT -->
+<section id="checkout" class="hide">
+  <h2>Checkout</h2>
+  <button class="btn" onclick="pay(true)">Pay (Success)</button>
+  <button class="btn-outline" onclick="pay(false)">Pay (Fail)</button>
+  <p id="payMsg"></p>
+</section>
+
+<!-- CONFIRM -->
+<section id="confirm" class="hide">
+  <h2>Order Confirmed</h2>
+  <p>Thank you for your purchase.</p>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="hide">
+  <h2>Admin Panel</h2>
+  <input id="pName" placeholder="Product Name">
+  <input id="pPrice" type="number" placeholder="Price">
+  <input id="pImg" placeholder="Image URL">
+  <input id="pDesc" placeholder="Description">
+  <button class="btn" onclick="addProduct()">Add Product</button>
+
+  <h3>Products</h3>
+  <table><tbody id="adminProducts"></tbody></table>
+
+  <h3>Orders</h3>
+  <table><tbody id="adminOrders"></tbody></table>
+</section>
+
+</main>
+
+ <!--footer-->
+<div class="full-footer">
+    <div class="container-full">
+        <div class="container info">
+            <div class="row">
+                <div class="col-md-4 addres">
+                    <img src="logo.png" alt="logo">
+                    <h6>RinErin Cookies Shop</h6>
+                    <p>
+                         Lot 22 Lazenda Villa 7 Jalan Tun Mustapha
+                          WP Labuan 87000 Malaysia
+                    </p>
+                    <p>
+                         Phone 016-222-0482
+                    </p>
+                </div>
+                <div class="col-md-4 about">
+                    <h4>about us</h4>
+                    <p>
+                      "Simplicity in every bite." RinErin Cookies started with a simple passion for the perfect homemade bake. We stick to traditional methods to preserve the true flavor and quality of our treats. 
+                      Always fresh, always crunchy, and guaranteed to bring a smile to your face.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+  <footer class="bottom-bar" role="contentinfo">
+    <div class="copyright">RinErin Cookies • © 2026 • All rights reserved</div>
+  </footer>
+
+<!-- FIREBASE -->
+<script type="module">
+
+let allProducts = [];
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  deleteDoc,
+  doc,
+  updateDoc,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAncQ2x8c4YdCkLLJHSalcmO_Hzxx54UmA",
+  authDomain: "rinerin-cookies.firebaseapp.com",
+  projectId: "rinerin-cookies",
+  appId: "1:302172157228:web:f3287fab84957a4ff7a889"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const ADMIN_EMAIL = "admin@cookieshop.com"; 
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+window.show = (id)=>{
+  document.querySelectorAll("main > section").forEach(s=>{
+    s.classList.add("hide");
+  });
+
+  // protect admin page
+  if (id === "admin") {
+    const user = auth.currentUser;
+    if (!user || user.email !== ADMIN_EMAIL) {
+      alert("Access denied");
+      show("homepage");
+      return;
+    }
+  }
+
+  document.getElementById(id).classList.remove("hide");
+
+
+  if(id === "productsSection"){
+    loadProducts();
+  }
+
+  if(id === "adminProducts"){
+    loadAdminProducts();
+  }
+
+  if (id === "homepage") {
+    loadBestSellers();
+  }
+
+  if (id === "cart") loadCart();
+
+};
+
+
+window.doLogin = async () => {
+  loginMsg.textContent = "";
+
+  loginBtn.disabled = true;
+  loginBtn.classList.add("loading");
+  loginBtnText.innerHTML = `<span class="spinner"></span> Logging in...`;
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      loginEmail.value,
+      loginPassword.value
+    );
+
+    // ✅ RESET BUTTON STATE
+    loginBtn.disabled = false;
+    loginBtn.classList.remove("loading");
+    loginBtnText.textContent = "Login";
+
+    show("homepage");
+
+  } catch (e) {
+    loginMsg.textContent = e.message;
+
+    // ❌ RESET ON ERROR (already correct)
+    loginBtn.disabled = false;
+    loginBtn.classList.remove("loading");
+    loginBtnText.textContent = "Login";
+  }
+};
+
+
+window.doRegister = async () => {
+  regMsg.textContent = "";
+
+  // 🔄 start loading
+  registerBtn.disabled = true;
+  registerBtn.classList.add("loading");
+  registerBtnText.innerHTML = `<span class="spinner"></span> Registering...`;
+
+  try {
+    if (!regUsername.value.trim()) {
+      throw new Error("Username is required");
+    }
+
+    const cred = await createUserWithEmailAndPassword(
+      auth,
+      regEmail.value,
+      regPassword.value
+    );
+
+    await setDoc(doc(db, "users", cred.user.uid), {
+      username: regUsername.value,
+      email: regEmail.value,
+      role: "user"
+    });
+
+    show("homepage");
+
+  } catch (e) {
+    regMsg.textContent = e.message;
+
+    // ❌ stop loading
+    registerBtn.disabled = false;
+    registerBtn.classList.remove("loading");
+    registerBtnText.textContent = "Register";
+  }
+};
+
+window.logout = async () => {
+  try {
+    await signOut(auth);
+
+    // ✅ RESET LOGIN FORM
+    loginEmail.value = "";
+    loginPassword.value = "";
+    loginMsg.textContent = "";
+
+    // ✅ RESET LOGIN BUTTON STATE
+    loginBtn.disabled = false;
+    loginBtn.classList.remove("loading");
+    loginBtnText.textContent = "Login";
+
+    show("homepage");
+  } catch (e) {
+    console.error("Logout failed:", e);
+  }
+};
+
+
+onAuthStateChanged(auth, async (user) => {
+  const isAdmin = user && user.email === ADMIN_EMAIL;
+
+  document.querySelectorAll(".admin-only")
+    .forEach(el => el.classList.toggle("hide", !isAdmin));
+
+  document.querySelectorAll(".user-only")
+    .forEach(el => el.classList.toggle("hide", isAdmin));
+
+  loginLink.classList.toggle("hide", !!user);
+  logoutLink.classList.toggle("hide", !user);
+
+  if (user) {
+    welcomeUser.classList.remove("hide");
+
+    if (isAdmin) {
+      // ✅ ADMIN NAME
+      welcomeName.textContent = "Admin";
+    } else {
+      // ✅ NORMAL USER NAME FROM FIRESTORE
+      const snap = await getDoc(doc(db, "users", user.uid));
+
+      if (snap.exists()) {
+        welcomeName.textContent = snap.data().username;
+      } else {
+        welcomeName.textContent = "User";
+      }
+    }
+
+    loadCart();
+  } else {
+    welcomeUser.classList.add("hide");
+    cartItems.innerHTML = "";
+    cartCount.textContent = "0";
+    cartTotal.textContent = "0.00";
+  }
+});
+
+
+const loadProducts = async()=> {
+  products.innerHTML = "";
+  allProducts = []; // reset
+
+  const snap = await getDocs(collection(db,"products"));
+
+  snap.forEach(d=>{
+    const p = d.data();
+    allProducts.push(p);   // ✅ save product
+
+products.innerHTML += `
+  <div class="card">
+    <div class="card-img" onclick="openProduct(${allProducts.length - 1})">
+      <img src="${p.imageUrl || 'https://picsum.photos/300'}">
+    </div>
+
+    <div class="p">
+      <h4 onclick="openProduct(${allProducts.length - 1})">${p.name}</h4>
+
+      <div class="price-row">
+        <span class="price">RM ${p.price}</span>
+
+        <div class="cart-btn"
+          data-tooltip="RM ${p.price}"
+          onclick="addToCartAndGo(${allProducts.length - 1})">
+
+  <div class="cart-btn-wrapper">
+    <div class="cart-text">Add To Cart</div>
+
+    <div class="cart-icon">
+      <svg xmlns="http://www.w3.org/2000/svg"
+        width="22" height="22" fill="currentColor"
+        viewBox="0 0 16 16">
+        <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5z"/>
+        <path d="M5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </div>
+`;
+
+  });
+};
+
+const loadAdminProducts = async () => {
+  adminProductGrid.innerHTML = "";
+
+  const snap = await getDocs(collection(db,"products"));
+
+  snap.forEach(d => {
+    const p = d.data();
+
+    adminProductGrid.innerHTML += `
+      <div class="card">
+        <div class="card-img">
+          <img src="${p.imageUrl || 'https://picsum.photos/300'}">
+        </div>
+
+        <div class="p">
+          <h4>${p.name}</h4>
+          <span class="price">RM ${p.price}</span>
+
+          <div class="row space-between">
+<div class="row">
+  <button class="admin-icon-btn" onclick="openEditProduct('${d.id}')">
+    <img src="edit.png" alt="Edit">
+  </button>
+
+  <button class="admin-icon-btn" onclick="delP('${d.id}')">
+    <img src="delete.png" alt="Delete">
+  </button>
+</div>
+
+
+  <button class="star-btn ${p.isBestSeller ? 'active' : ''}"
+    onclick="toggleBestSeller('${d.id}', ${!!p.isBestSeller})">
+    ★
+  </button>
+</div>
+
+        </div>
+      </div>
+    `;
+  });
+};
+
+window.toggleBestSeller = async (id, current) => {
+  await updateDoc(doc(db, "products", id), {
+    isBestSeller: !current
+  });
+
+
+  loadAdminProducts();   // refresh admin
+  loadBestSellers();     // refresh homepage
+};
+
+const loadBestSellers = async () => {
+  bestSellerList.innerHTML = "";
+
+  const snap = await getDocs(collection(db, "products"));
+
+  snap.forEach(d => {
+    const p = d.data();
+
+    if (!p.isBestSeller) return; // ONLY starred
+
+const index = allProducts.findIndex(
+  item => item.name === p.name
+);
+
+bestSellerList.innerHTML += `
+  <div class="show-card" onclick="openProduct(${index})">
+    <img src="${p.imageUrl || 'https://picsum.photos/300'}">
+  </div>
+`;
+
+  });
+};
+
+window.addToCartAndGo = async (index) => {
+  const p = allProducts[index];
+
+  if (!p) {
+    console.error("Product not found");
+    return;
+  }
+
+  if (!auth.currentUser) {
+    alert("Please login to add items to your cart.");
+    closeModal();          // ✅ close modal
+    show("login");
+    return;
+  }
+
+  await addToCart(p);
+
+  closeModal();            // ✅ CLOSE PRODUCT DETAIL MODAL
+  show("cart");            // ✅ then go to cart
+};
+
+window.addToCart = async (p) => {
+  const user = auth.currentUser;
+  if (!user) {
+    alert("Please login to add items to your cart.");
+    show("login");
+    return;
+  }
+
+  const cartRef = doc(db, "users", user.uid, "cart", p.name);
+
+  const snap = await getDoc(cartRef);
+
+  if (snap.exists()) {
+    // increase quantity
+    await updateDoc(cartRef, {
+      quantity: snap.data().quantity + 1
+    });
+  } else {
+    // add new item
+    await setDoc(cartRef, {
+      name: p.name,
+      price: p.price,
+      imageUrl: p.imageUrl || "",
+      quantity: 1
+    });
+  }
+};
+
+async function loadCart() {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  cartItems.innerHTML = "";
+  let total = 0;
+  let count = 0;
+
+  const snap = await getDocs(
+    collection(db, "users", user.uid, "cart")
+  );
+
+  snap.forEach(docSnap => {
+    const item = docSnap.data();
+    const itemTotal = item.price * item.quantity;
+
+    total += itemTotal;
+    count += item.quantity;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <input type="checkbox">
+
+        <img src="${item.imageUrl || 'https://picsum.photos/80'}">
+
+        <div class="cart-info">
+          <h4>${item.name}</h4>
+          <span>RM ${item.price}</span>
+          <div class="cart-qty">
+            Qty:
+            <input type="number" min="1"
+              value="${item.quantity}"
+              onchange="updateQty('${docSnap.id}', this.value)">
+          </div>
+        </div>
+
+        <div class="cart-price">
+          RM ${itemTotal.toFixed(2)}
+        </div>
+
+        <button class="cart-remove"
+          onclick="removeItem('${docSnap.id}')">🗑</button>
+      </div>
+    `;
+  });
+
+  cartTotal.textContent = total.toFixed(2);
+  cartCount.textContent = count;
+}
+
+window.updateQty = async (id, qty) => {
+  const user = auth.currentUser;
+  if (!user || qty < 1) return;
+
+  await updateDoc(
+    doc(db, "users", user.uid, "cart", id),
+    { quantity: Number(qty) }
+  );
+
+  loadCart();
+};
+
+window.clearCart = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const snap = await getDocs(
+    collection(db, "users", user.uid, "cart")
+  );
+
+  snap.forEach(d => deleteDoc(d.ref));
+
+  loadCart();
+};
+
+window.removeItem = async (id) => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  await deleteDoc(
+    doc(db, "users", user.uid, "cart", id)
+  );
+
+  loadCart();
+};
+
+
+window.pay=async(ok)=>{
+  if(!ok){ payMsg.textContent="Payment Failed"; return; }
+const user = auth.currentUser;
+const snap = await getDocs(
+  collection(db, "users", user.uid, "cart")
+);
+
+snap.forEach(d => deleteDoc(d.ref));
+
+loadCart();
+show("confirm");
+
+};
+
+window.addProduct=async()=>{
+  await addDoc(collection(db,"products"),{
+    name:pName.value,
+    price:Number(pPrice.value),
+    imageUrl:pImg.value,
+    description:pDesc.value
+  });
+  loadProducts(); loadAdmin();
+};
+
+window.goToProducts = () => {
+  show("productsSection");
+};
+
+window.openProduct = (index) => {
+  const p = allProducts[index];
+
+  mImg.src = p.imageUrl || "https://picsum.photos/400";
+  mName.textContent = p.name;
+  mDesc.textContent = p.description || "";
+  mPrice.textContent = "RM " + p.price;
+
+  modalCartBtn.setAttribute("data-tooltip", "RM " + p.price);
+
+  // 🔥 EXACT SAME BEHAVIOR AS PRODUCT PAGE
+  modalCartBtn.onclick = () => addToCartAndGo(index);
+
+  productModal.classList.remove("hide");
+};
+
+window.closeModal = () => {
+  productModal.classList.add("hide");
+};
+
+productModal.addEventListener("click", e => {
+  if (e.target.classList.contains("modal")) {
+    closeModal();
+  }
+});
+
+function updateCart() {
+  cartItems.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, i) => {
+    total += item.price;
+
+    cartItems.innerHTML += `
+      <div class="row space-between">
+        <span>${item.name}</span>
+        <span>RM ${item.price}</span>
+        <button onclick="removeItem(${i})">✖</button>
+      </div>
+    `;
+  });
+
+  cartTotal.textContent = total.toFixed(2);
+  cartCount.textContent = cart.length;
+}
+
+
+window.openFromBestSeller = async (productName) => {
+  if (allProducts.length === 0) {
+    await loadProducts();
+  }
+
+  const index = allProducts.findIndex(
+    p => p.name.toLowerCase() === productName.toLowerCase()
+  );
+
+  if (index === -1) {
+    alert("Product not found");
+    return;
+  }
+
+  openProduct(index); // ✅ PASS INDEX
+};
+
+
+
+const loadAdmin=async()=>{
+  adminProducts.innerHTML="";
+  (await getDocs(collection(db,"products"))).forEach(d=>{
+    const p=d.data();
+    adminProducts.innerHTML+=`
+    <tr><td>${p.name}</td><td>RM${p.price}</td>
+    <td><button onclick="delP('${d.id}')">Delete</button></td></tr>`;
+  });
+
+  adminOrders.innerHTML="";
+  (await getDocs(collection(db,"orders"))).forEach(d=>{
+    adminOrders.innerHTML+=`<tr><td>${d.id}</td><td>${d.data().status}</td></tr>`;
+  });
+};
+
+window.delP = async (id) => {
+  const ok = confirm("Are you sure you want to delete this product?");
+  if (!ok) return;
+
+  await deleteDoc(doc(db, "products", id));
+  loadAdminProducts();
+  loadProducts();
+  loadBestSellers();
+};
+
+
+let editingProductId = null;
+
+window.openEditProduct = async (id) => {
+  editingProductId = id;
+
+  const snap = await getDocs(collection(db, "products"));
+  snap.forEach(d => {
+    if (d.id === id) {
+      const p = d.data();
+      editName.value = p.name;
+      editPrice.value = p.price;
+      editImg.value = p.imageUrl || "";
+      editDesc.value = p.description || "";
+    }
+  });
+  updatePreview();
+  editModal.classList.remove("hide");
+};
+
+
+window.updatePreview = () => {
+  if (!editImg.value) {
+    editPreview.style.display = "none";
+    return;
+  }
+
+  editPreview.src = editImg.value;
+  editPreview.style.display = "block";
+};
+
+window.closeEditModal = () => {
+  editModal.classList.add("hide");
+};
+
+window.saveEdit = async () => {
+  await updateDoc(doc(db, "products", editingProductId), {
+    name: editName.value,
+    price: Number(editPrice.value),
+    imageUrl: editImg.value,
+    description: editDesc.value
+  });
+
+  closeEditModal();
+  loadAdminProducts();
+  loadProducts();
+  loadBestSellers();
+};
+
+window.openAddModal = () => {
+  addName.value = "";
+  addPrice.value = "";
+  addImg.value = "";
+  addDesc.value = "";
+  addPreview.style.display = "none";
+
+  addModal.classList.remove("hide");
+};
+
+window.closeAddModal = () => {
+  addModal.classList.add("hide");
+};
+
+window.updateAddPreview = () => {
+  if (!addImg.value) {
+    addPreview.style.display = "none";
+    return;
+  }
+
+  addPreview.src = addImg.value;
+  addPreview.style.display = "block";
+};
+
+window.saveAddProduct = async () => {
+  await addDoc(collection(db, "products"), {
+    name: addName.value,
+    price: Number(addPrice.value),
+    imageUrl: addImg.value,
+    description: addDesc.value,
+    isBestSeller: false
+  });
+
+  closeAddModal();
+  loadAdminProducts();
+  loadProducts();
+  loadBestSellers();
+};
+
+
+show("homepage");
+updateCart();
+
+</script>
+
+</body>
+</html>
